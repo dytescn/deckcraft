@@ -25,6 +25,10 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
+      # macOS stays in dytes.json (platform-exports.macos), but this account cannot acquire
+      # hosted macOS runners (jobs cancel with "not acquired by Runner of type hosted"),
+      # so the matrix publishes Windows and Linux. Add the macos-latest entry back once a
+      # macOS runner is available.
       matrix:
         include:
           - os: windows-latest
@@ -32,9 +36,6 @@ jobs:
             binary: deckcraft.exe
           - os: ubuntu-24.04
             platform: linux
-            binary: deckcraft
-          - os: macos-latest
-            platform: macos
             binary: deckcraft
 
     steps:
@@ -122,8 +123,6 @@ jobs:
             platform: windows
           - os: ubuntu-24.04
             platform: linux
-          - os: macos-latest
-            platform: macos
 
     steps:
       - name: Checkout repository
