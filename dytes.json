@@ -1,0 +1,25 @@
+{
+  "name": "deckcraft",
+  "uuid": "3e19a8c7-d30f-453a-932a-274a16e5ccdf",
+  "version": "0.20.0",
+  "description": "DeckCraft: An open-source presentation and slide designer written from scratch in pure Rust",
+  "keywords": [
+    "design_soft",
+    "deckcraft"
+  ],
+  "author": "funxdata",
+  "type": "design_soft",
+  "license": "MIT OR Apache-2.0",
+  "exports": {},
+  "platform-exports": {
+    "windows": {
+      "./target/release/deckcraft.exe": "deckcraft.exe"
+    },
+    "linux": {
+      "./target/release/deckcraft": "deckcraft.bin"
+    },
+    "macos": {
+      "./target/release/deckcraft": "deckcraft.app"
+    }
+  }
+}
