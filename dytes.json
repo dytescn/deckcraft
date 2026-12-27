@@ -12,13 +12,19 @@
   "license": "MIT OR Apache-2.0",
   "exports": {},
   "platform-exports": {
-    "windows": {
+    "windows_x64": {
       "./target/release/deckcraft.exe": "deckcraft.exe"
     },
-    "linux": {
+    "linux_x64": {
       "./target/release/deckcraft": "deckcraft.bin"
     },
-    "macos": {
+    "linux_arm64": {
+      "./target/release/deckcraft": "deckcraft.arm"
+    },
+    "macos_x64": {
+      "./target/release/deckcraft": "deckcraft.app"
+    },
+    "macos_arm64": {
       "./target/release/deckcraft": "deckcraft.app"
     }
   }
