@@ -40,7 +40,7 @@ jobs:
           - os: macos-15-intel
             platform: macos_x64
             binary: deckcraft
-          - os: macos-15
+          - os: macos-15-intel
             platform: macos_arm64
             binary: deckcraft
 
@@ -77,6 +77,11 @@ jobs:
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
 
+      - name: Add macOS ARM64 target
+        if: matrix.platform == 'macos_arm64'
+        shell: bash
+        run: rustup target add aarch64-apple-darwin
+
       - name: Cache cargo
         uses: Swatinem/rust-cache@v2
 
@@ -104,7 +109,17 @@ jobs:
         env:
           CRAFT_FONTS_DIR: ${{ github.workspace }}/craft-fonts
           CRAFT_FONTS_REQUIRED: "1"
-        run: cargo build --release -p deckcraft
+        run: |
+          set -euo pipefail
+          if [ "${{ matrix.platform }}" = "macos_arm64" ]; then
+            # macos-15 arm64 runner 容量受限，改在 macos-15-intel 上交叉编译 arm64 产物。
+            export MACOSX_DEPLOYMENT_TARGET="${{ MACOSX_DEPLOYMENT_TARGET:-11.0 }}"
+            cargo build --release --target aarch64-apple-darwin -p deckcraft
+            mkdir -p target/release
+            cp target/aarch64-apple-darwin/release/deckcraft target/release/deckcraft
+          else
+            cargo build --release -p deckcraft
+          fi
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
@@ -133,7 +148,7 @@ jobs:
             platform: linux_arm64
           - os: macos-15-intel
             platform: macos_x64
-          - os: macos-15
+          - os: macos-15-intel
             platform: macos_arm64
 
     steps:
